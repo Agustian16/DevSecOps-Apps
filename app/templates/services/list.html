@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Services{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0"><i class="bi bi-hdd-stack"></i> Services</h4>
+    <a href="/services/new" class="btn btn-success"><i class="bi bi-plus"></i> Add Service</a>
+</div>
+<div class="row g-3">
+    {% for svc in services %}
+    <div class="col-md-4">
+        <div class="card border-secondary h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h5 class="mb-0">{{ svc.name }}</h5>
+                        <small class="text-secondary">{{ svc.service_type }}</small>
+                    </div>
+                    <div class="text-end">
+                        <div class="fs-1">
+                            {% if svc.status == 'up' %}
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            {% elif svc.status == 'down' %}
+                            <i class="bi bi-exclamation-triangle-fill text-danger"></i>
+                            {% elif svc.status == 'degraded' %}
+                            <i class="bi bi-exclamation-circle-fill text-warning"></i>
+                            {% else %}
+                            <i class="bi bi-question-circle-fill text-secondary"></i>
+                            {% endif %}
+                        </div>
+                        <span class="badge bg-{{ 'success' if svc.status == 'up' else 'danger' if svc.status == 'down' else 'warning' if svc.status == 'degraded' else 'secondary' }}">
+                            {{ svc.status }}
+                        </span>
+                    </div>
+                </div>
+                <hr class="border-secondary">
+                <div class="small">
+                    {% if svc.url %}<div><i class="bi bi-globe"></i> {{ svc.url }}</div>{% endif %}
+                    {% if svc.ip_address %}<div><i class="bi bi-geo-alt"></i> {{ svc.ip_address }}:{{ svc.port }}</div>{% endif %}
+                    {% if svc.last_checked %}<div class="text-secondary"><i class="bi bi-clock"></i> Last checked: {{ svc.last_checked.strftime('%d/%m %H:%M') }}</div>{% endif %}
+                </div>
+                <div class="mt-3 d-flex gap-1">
+                    <form method="POST" action="/services/{{ svc.id }}/check">
+                        <button class="btn btn-sm btn-outline-info"><i class="bi bi-arrow-repeat"></i> Check</button>
+                    </form>
+                    <a href="/services/{{ svc.id }}/edit" class="btn btn-sm btn-outline-light"><i class="bi bi-pencil"></i></a>
+                    <form method="POST" action="/services/{{ svc.id }}/delete" onsubmit="return confirm('Hapus service ini?')">
+                        <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="card border-secondary">
+            <div class="card-body text-center text-secondary py-5">
+                <i class="bi bi-hdd-stack fs-1"></i>
+                <p class="mt-2">Belum ada services. <a href="/services/new">Tambahkan service</a></p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

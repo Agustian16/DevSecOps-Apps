@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if pipeline else 'New' }} Pipeline{% endblock %}
+{% block content %}
+<h4 class="mb-3"><i class="bi bi-{{ 'pencil' if pipeline else 'plus' }}-circle"></i> {{ 'Edit' if pipeline else 'New' }} Pipeline</h4>
+<div class="card border-secondary">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Pipeline Name</label>
+                <input type="text" name="name" class="form-control" value="{{ pipeline.name if pipeline else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" rows="3">{{ pipeline.description if pipeline else '' }}</textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Repository URL</label>
+                <input type="url" name="repo_url" class="form-control" value="{{ pipeline.repo_url if pipeline else '' }}" placeholder="https://github.com/org/repo">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Branch</label>
+                <input type="text" name="branch" class="form-control" value="{{ pipeline.branch if pipeline else 'main' }}">
+            </div>
+            <button type="submit" class="btn btn-success">{{ 'Update' if pipeline else 'Create' }} Pipeline</button>
+            <a href="/pipelines" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

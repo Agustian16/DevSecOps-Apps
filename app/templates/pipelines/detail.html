@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}{{ pipeline.name }}{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h4 class="mb-0"><i class="bi bi-diagram-3"></i> {{ pipeline.name }}</h4>
+        <small class="text-secondary">{{ pipeline.repo_url }} ({{ pipeline.branch }})</small>
+    </div>
+    <div>
+        {% if pipeline.status == 'idle' %}
+        <form method="POST" action="/pipelines/{{ pipeline.id }}/run" style="display:inline">
+            <button class="btn btn-success"><i class="bi bi-play-fill"></i> Run Pipeline</button>
+        </form>
+        {% elif pipeline.status == 'running' %}
+        <form method="POST" action="/pipelines/{{ pipeline.id }}/complete" style="display:inline">
+            <button class="btn btn-warning"><i class="bi bi-stop-fill"></i> Complete Pipeline</button>
+        </form>
+        {% endif %}
+        <a href="/pipelines/{{ pipeline.id }}/flow" class="btn btn-info"><i class="bi bi-diagram-2"></i> Flow View</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <div class="card border-secondary">
+            <div class="card-header bg-dark border-secondary"><i class="bi bi-list-task"></i> Stages</div>
+            <div class="card-body p-0">
+                <table class="table table-dark mb-0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Stage</th>
+                            <th>Status</th>
+                            <th>Approval Required</th>
+                            <th>Started</th>
+                            <th>Log</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for stage in stages %}
+                        <tr>
+                            <td>{{ stage.order }}</td>
+                            <td>{{ stage.name }}</td>
+                            <td>
+                                {% if stage.status == 'success' %}<span class="badge bg-success">Success</span>
+                                {% elif stage.status == 'failed' %}<span class="badge bg-danger">Failed</span>
+                                {% elif stage.status == 'running' %}<span class="badge bg-info">Running</span>
+                                {% else %}<span class="badge bg-secondary">Pending</span>{% endif %}
+                            </td>
+                            <td>
+                                {% if stage.requires_approval %}
+                                <span class="badge bg-warning">Yes</span>
+                                {% if stage.approved_by %}<small class="text-success ms-1">✓ Approved</small>{% endif %}
+                                {% else %}<span class="text-secondary">No</span>{% endif %}
+                            </td>
+                            <td><small>{{ stage.started_at.strftime('%H:%M:%S') if stage.started_at else '-' }}</small></td>
+                            <td>
+                                {% if stage.status in ('success','failed') %}
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#logModal{{ stage.id }}">
+                                    <i class="bi bi-terminal"></i>
+                                </button>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="6" class="text-center text-secondary">Belum ada stages. Jalankan pipeline.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-secondary">
+            <div class="card-header bg-dark border-secondary"><i class="bi bi-info-circle"></i> Pipeline Info</div>
+            <div class="card-body">
+                <dl class="mb-0">
+                    <dt>Status</dt>
+                    <dd>
+                        {% if pipeline.status == 'success' %}<span class="badge bg-success">Success</span>
+                        {% elif pipeline.status == 'failed' %}<span class="badge bg-danger">Failed</span>
+                        {% elif pipeline.status == 'running' %}<span class="badge bg-info">Running</span>
+                        {% else %}<span class="badge bg-secondary">Idle</span>{% endif %}
+                    </dd>
+                    <dt>Triggered By</dt>
+                    <dd>{{ pipeline.triggered_by or '-' }}</dd>
+                    <dt>Started</dt>
+                    <dd><small>{{ pipeline.started_at.strftime('%Y-%m-%d %H:%M:%S') if pipeline.started_at else '-' }}</small></dd>
+                    <dt>Finished</dt>
+                    <dd><small>{{ pipeline.finished_at.strftime('%Y-%m-%d %H:%M:%S') if pipeline.finished_at else '-' }}</small></dd>
+                    <dt>Created</dt>
+                    <dd><small>{{ pipeline.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</small></dd>
+                </dl>
+            </div>
+        </div>
+        {% if approvals %}
+        <div class="card border-secondary mt-3">
+            <div class="card-header bg-dark border-secondary"><i class="bi bi-check2-square"></i> Approvals</div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for a in approvals %}
+                    <div class="list-group-item bg-dark border-secondary small">
+                        <strong>{{ a.pipeline.name }}</strong>
+                        <span class="badge bg-{{ 'success' if a.status == 'approved' else 'danger' if a.status == 'rejected' else 'warning' }}">{{ a.status }}</span>
+                        {% if a.comment %}<p class="mb-0 text-secondary">{{ a.comment }}</p>{% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% for stage in stages %}
+{% if stage.log %}
+<div class="modal fade" id="logModal{{ stage.id }}" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content bg-dark">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title"><i class="bi bi-terminal"></i> {{ stage.name }} - Log</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <pre class="mb-0" style="background:#0a0a0a; padding:1em; border-radius:8px; color:#0f0; font-size:0.85em;">{{ stage.log }}</pre>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endfor %}
+{% endblock %}

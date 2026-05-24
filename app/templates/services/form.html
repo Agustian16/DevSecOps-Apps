@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if service else 'New' }} Service{% endblock %}
+{% block content %}
+<h4 class="mb-3"><i class="bi bi-{{ 'pencil' if service else 'plus' }}-circle"></i> {{ 'Edit' if service else 'New' }} Service</h4>
+<div class="card border-secondary">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Service Name</label>
+                <input type="text" name="name" class="form-control" value="{{ service.name if service else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Type</label>
+                <select name="service_type" class="form-select">
+                    <option value="web" {{ 'selected' if service and service.service_type == 'web' else '' }}>Web Service</option>
+                    <option value="api" {{ 'selected' if service and service.service_type == 'api' else '' }}>API</option>
+                    <option value="database" {{ 'selected' if service and service.service_type == 'database' else '' }}>Database</option>
+                    <option value="cache" {{ 'selected' if service and service.service_type == 'cache' else '' }}>Cache</option>
+                    <option value="monitoring" {{ 'selected' if service and service.service_type == 'monitoring' else '' }}>Monitoring</option>
+                    <option value="other" {{ 'selected' if service and service.service_type == 'other' else '' }}>Other</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">URL</label>
+                <input type="url" name="url" class="form-control" value="{{ service.url if service else '' }}" placeholder="https://service.local">
+            </div>
+            <div class="row g-2">
+                <div class="col-md-8">
+                    <label class="form-label">IP Address</label>
+                    <input type="text" name="ip_address" class="form-control" value="{{ service.ip_address if service else '' }}" placeholder="192.168.1.100">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Port</label>
+                    <input type="number" name="port" class="form-control" value="{{ service.port if service else '' }}" placeholder="8080">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success mt-3">{{ 'Update' if service else 'Add' }} Service</button>
+            <a href="/services" class="btn btn-secondary mt-3">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

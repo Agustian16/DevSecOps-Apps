@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Alerts{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0"><i class="bi bi-bell"></i> Alert & Notifications</h4>
+    <form method="POST" action="/alerts/read-all" style="display:inline">
+        <button class="btn btn-outline-light btn-sm"><i class="bi bi-check-all"></i> Mark All Read</button>
+    </form>
+</div>
+<div class="card border-secondary">
+    <div class="card-body p-0">
+        <div class="list-group list-group-flush">
+            {% for alert in alerts %}
+            <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center {{ 'bg-dark' if not alert.is_read else '' }} border-secondary">
+                <div class="d-flex align-items-center">
+                    {% if alert.severity == 'critical' %}
+                    <i class="bi bi-exclamation-triangle-fill text-danger me-3 fs-5"></i>
+                    {% elif alert.severity == 'warning' %}
+                    <i class="bi bi-exclamation-circle-fill text-warning me-3 fs-5"></i>
+                    {% elif alert.severity == 'success' %}
+                    <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+                    {% else %}
+                    <i class="bi bi-info-circle-fill text-info me-3 fs-5"></i>
+                    {% endif %}
+                    <div>
+                        <strong>{{ alert.title }}</strong>
+                        <p class="mb-0 text-secondary small">{{ alert.message }}</p>
+                        <small class="text-muted">{{ alert.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                    </div>
+                </div>
+                <div>
+                    {% if not alert.is_read %}
+                    <form method="POST" action="/alerts/{{ alert.id }}/read" style="display:inline">
+                        <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-check"></i></button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <div class="list-group-item text-center text-secondary py-4 border-secondary">
+                <i class="bi bi-check-circle fs-1"></i>
+                <p class="mt-2">Tidak ada alerts</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

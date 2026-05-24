@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<h4 class="mb-3"><i class="bi bi-sliders"></i> System Settings</h4>
+<div class="row g-3">
+    <div class="col-md-6">
+        <div class="card border-secondary">
+            <div class="card-header bg-dark border-secondary"><i class="bi bi-bar-chart"></i> System Statistics</div>
+            <div class="card-body">
+                <div class="row text-center g-2">
+                    <div class="col-6">
+                        <div class="p-3 border border-secondary rounded">
+                            <i class="bi bi-diagram-3 fs-2 text-info"></i>
+                            <h5>{{ stats.pipelines }}</h5>
+                            <small class="text-secondary">Pipelines</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 border border-secondary rounded">
+                            <i class="bi bi-hdd-stack fs-2 text-primary"></i>
+                            <h5>{{ stats.services }}</h5>
+                            <small class="text-secondary">Services</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 border border-secondary rounded">
+                            <i class="bi bi-plug fs-2 text-warning"></i>
+                            <h5>{{ stats.integrations }}</h5>
+                            <small class="text-secondary">Integrations</small>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 border border-secondary rounded">
+                            <i class="bi bi-bell fs-2 text-danger"></i>
+                            <h5>{{ stats.alerts }}</h5>
+                            <small class="text-secondary">Alerts</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card border-secondary">
+            <div class="card-header bg-dark border-secondary"><i class="bi bi-info-circle"></i> Application Info</div>
+            <div class="card-body">
+                <dl>
+                    <dt>Application</dt>
+                    <dd>DevSecOps Dashboard v1.0.0</dd>
+                    <dt>Framework</dt>
+                    <dd>FastAPI + SQLAlchemy</dd>
+                    <dt>Database</dt>
+                    <dd>SQLite (dev) / PostgreSQL (prod)</dd>
+                    <dt>Authentication</dt>
+                    <dd>JWT Token (bearer)</dd>
+                    <dt>DevSecOps Tools</dt>
+                    <dd>
+                        <span class="badge bg-secondary me-1">Trivy</span>
+                        <span class="badge bg-secondary me-1">Semgrep</span>
+                        <span class="badge bg-secondary me-1">TruffleHog</span>
+                        <span class="badge bg-secondary me-1">SonarQube</span>
+                        <span class="badge bg-secondary me-1">Snyk</span>
+                        <span class="badge bg-secondary me-1">OWASP ZAP</span>
+                    </dd>
+                </dl>
+            </div>
+        </div>
+        <div class="card border-secondary mt-3">
+            <div class="card-header bg-dark border-secondary"><i class="bi bi-envelope"></i> Quick Actions</div>
+            <div class="card-body">
+                <p class="small text-secondary">Gunakan halaman Integrations untuk mengkonfigurasi:</p>
+                <ul class="small">
+                    <li>Token GitHub/GitLab untuk webhook pipeline</li>
+                    <li>SMTP email server untuk alert notifications</li>
+                    <li>Slack webhook untuk notifikasi realtime</li>
+                    <li>SonarQube API key untuk code quality</li>
+                    <li>Docker registry credentials</li>
+                    <li>Kubernetes API server URL & token</li>
+                </ul>
+                <a href="/integrations" class="btn btn-sm btn-outline-light"><i class="bi bi-plug"></i> Kelola Integrations</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

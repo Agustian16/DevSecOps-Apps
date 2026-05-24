@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if edit_user else 'New' }} User{% endblock %}
+{% block content %}
+<h4 class="mb-3"><i class="bi bi-{{ 'pencil' if edit_user else 'plus' }}-circle"></i> {{ 'Edit' if edit_user else 'New' }} User</h4>
+<div class="card border-secondary">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" class="form-control" value="{{ edit_user.username if edit_user else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" value="{{ edit_user.email if edit_user else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="full_name" class="form-control" value="{{ edit_user.full_name if edit_user else '' }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Password {{ '(leave empty to keep)' if edit_user else '' }}</label>
+                <input type="password" name="password" class="form-control" {{ 'required' if not edit_user else '' }}>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Role</label>
+                <select name="role" class="form-select">
+                    <option value="user" {{ 'selected' if edit_user and edit_user.role == 'user' else '' }}>User</option>
+                    <option value="admin" {{ 'selected' if edit_user and edit_user.role == 'admin' else '' }}>Admin</option>
+                </select>
+            </div>
+            {% if edit_user %}
+            <div class="mb-3 form-check">
+                <input type="checkbox" name="is_active" class="form-check-input" id="isActive" {{ 'checked' if edit_user.is_active else '' }}>
+                <label class="form-check-label" for="isActive">Active</label>
+            </div>
+            {% endif %}
+            <button type="submit" class="btn btn-success">{{ 'Update' if edit_user else 'Create' }} User</button>
+            <a href="/admin/users" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

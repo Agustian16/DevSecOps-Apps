@@ -1,0 +1,45 @@
+body {
+    background: #0a0a0f;
+    color: #e0e0e0;
+}
+.card {
+    background: #12121a;
+    border-radius: 12px;
+}
+.card-header {
+    background: #1a1a25 !important;
+}
+.navbar {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.table {
+    --bs-table-bg: transparent;
+}
+pre {
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+.spinner {
+    animation: spin 1.5s linear infinite;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.badge {
+    font-weight: 500;
+}
+.form-control, .form-select {
+    background: #1a1a25;
+    border-color: #2d3748;
+    color: #e0e0e0;
+}
+.form-control:focus, .form-select:focus {
+    background: #1a1a25;
+    border-color: #198754;
+    color: #e0e0e0;
+    box-shadow: 0 0 0 0.2rem rgba(25,135,84,0.25);
+}
+.modal-content {
+    border: 1px solid #2d3748;
+}

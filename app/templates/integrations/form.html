@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if integration else 'New' }} Integration{% endblock %}
+{% block content %}
+<h4 class="mb-3"><i class="bi bi-{{ 'pencil' if integration else 'plus' }}-circle"></i> {{ 'Edit' if integration else 'New' }} Integration</h4>
+<div class="card border-secondary">
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Integration Name</label>
+                <input type="text" name="name" class="form-control" value="{{ integration.name if integration else '' }}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Provider</label>
+                <select name="provider" class="form-select" required>
+                    <option value="">Select provider...</option>
+                    <option value="github" {{ 'selected' if integration and integration.provider == 'github' else '' }}>GitHub</option>
+                    <option value="gitlab" {{ 'selected' if integration and integration.provider == 'gitlab' else '' }}>GitLab</option>
+                    <option value="sonarqube" {{ 'selected' if integration and integration.provider == 'sonarqube' else '' }}>SonarQube</option>
+                    <option value="trivy" {{ 'selected' if integration and integration.provider == 'trivy' else '' }}>Trivy</option>
+                    <option value="snyk" {{ 'selected' if integration and integration.provider == 'snyk' else '' }}>Snyk</option>
+                    <option value="semgrep" {{ 'selected' if integration and integration.provider == 'semgrep' else '' }}>Semgrep</option>
+                    <option value="slack" {{ 'selected' if integration and integration.provider == 'slack' else '' }}>Slack</option>
+                    <option value="email" {{ 'selected' if integration and integration.provider == 'email' else '' }}>SMTP Email</option>
+                    <option value="jira" {{ 'selected' if integration and integration.provider == 'jira' else '' }}>Jira</option>
+                    <option value="jenkins" {{ 'selected' if integration and integration.provider == 'jenkins' else '' }}>Jenkins</option>
+                    <option value="docker" {{ 'selected' if integration and integration.provider == 'docker' else '' }}>Docker Registry</option>
+                    <option value="kubernetes" {{ 'selected' if integration and integration.provider == 'kubernetes' else '' }}>Kubernetes</option>
+                    <option value="other" {{ 'selected' if integration and integration.provider == 'other' else '' }}>Other</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">API URL</label>
+                <input type="url" name="api_url" class="form-control" value="{{ integration.api_url if integration else '' }}" placeholder="https://api.github.com">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Token / API Key</label>
+                <input type="password" name="token" class="form-control" value="{{ integration.token if integration else '' }}" placeholder="Leave empty to keep existing">
+                <small class="text-secondary">Token disimpan terenkripsi di database</small>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Token Type</label>
+                <select name="token_type" class="form-select">
+                    <option value="bearer" {{ 'selected' if integration and integration.token_type == 'bearer' else '' }}>Bearer Token</option>
+                    <option value="basic" {{ 'selected' if integration and integration.token_type == 'basic' else '' }}>Basic Auth</option>
+                    <option value="apikey" {{ 'selected' if integration and integration.token_type == 'apikey' else '' }}>API Key Header</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">IP Address (optional)</label>
+                <input type="text" name="ip_address" class="form-control" value="{{ integration.ip_address if integration else '' }}" placeholder="Allowed IP or hostname">
+            </div>
+            <button type="submit" class="btn btn-success">{{ 'Update' if integration else 'Add' }} Integration</button>
+            <a href="/integrations" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
